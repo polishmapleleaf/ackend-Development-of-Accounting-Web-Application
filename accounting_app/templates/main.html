@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Accounting & Warehouse System</title>
+</head>
+<body>
+    <h1>Warehouse & Account Dashboard</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color:red;">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <p><strong>Current Stock:</strong> {{ stock }}</p>
+    <p><strong>Account Balance:</strong> {{ balance }}</p>
+
+    <h2>Purchase Form</h2>
+    <form method="POST">
+        <input type="hidden" name="form_type" value="purchase">
+        Quantity: <input type="number" name="quantity" required><br>
+        Price per unit: <input type="number" step="0.01" name="price" required><br>
+        <button type="submit">Purchase</button>
+    </form>
+
+    <h2>Sale Form</h2>
+    <form method="POST">
+        <input type="hidden" name="form_type" value="sale">
+        Quantity: <input type="number" name="quantity" required><br>
+        Price per unit: <input type="number" step="0.01" name="price" required><br>
+        <button type="submit">Sell</button>
+    </form>
+
+    <h2>Balance Change</h2>
+    <form method="POST">
+        <input type="hidden" name="form_type" value="balance_change">
+        Amount: <input type="number" step="0.01" name="amount" required><br>
+        <button type="submit">Change Balance</button>
+    </form>
+
+    <p><a href="{{ url_for('history') }}">View History</a></p>
+</body>
+</html>

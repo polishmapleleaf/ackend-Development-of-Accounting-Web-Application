@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History</title>
+</head>
+<body>
+    <h1>Transaction History</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color:red;">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% if history %}
+        <ul>
+        {% for line in history %}
+            <li>{{ line }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No history found.</p>
+    {% endif %}
+
+    <p><a href="{{ url_for('main') }}">Back to Dashboard</a></p>
+</body>
+</html>
