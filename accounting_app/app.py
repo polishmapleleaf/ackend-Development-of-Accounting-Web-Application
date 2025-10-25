@@ -2,14 +2,14 @@ from flask import Flask, render_template, request, redirect, url_for, flash
 import os
 
 app = Flask(__name__)
-app.secret_key = "supersecretkey"  # Needed for flash messages
+app.secret_key = "supersecretkey"
 
-# Files to store data
+
 HISTORY_FILE = "history.txt"
 BALANCE_FILE = "balance.txt"
 STOCK_FILE = "stock.txt"
 
-# Helper functions
+
 def read_file(filename, default_value=0):
     """Read a single value from a file, return default if file does not exist or invalid."""
     if not os.path.exists(filename):
